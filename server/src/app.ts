@@ -1,3 +1,4 @@
+
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
 import express from 'express'
@@ -20,16 +21,18 @@ import { AppError } from './utils/AppError'
 const app = express()
 
 app.use(helmet())
+
 app.use(cors({
-    origin: [
-        'https://studentmoniteringsystem-1.onrender.com'
-    ],
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}));
-)
+  origin: [
+    'https://studentmoniteringsystem-1.onrender.com'
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}))
+
 app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'))
+
 // 100kb leaves room for a bulk attendance register (up to 200 students)
 app.use(express.json({ limit: '100kb' }))
 app.use(cookieParser())
