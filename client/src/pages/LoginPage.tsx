@@ -91,7 +91,7 @@ return (
               </svg>
             </div>
 
-            <span>Student monitoring system<span className="brand-highlight"></span></span>
+            <span>Student Monitoring System<span className="brand-highlight"></span></span>
           </div>
 
           <div className="school-welcome">
