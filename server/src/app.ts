@@ -20,12 +20,14 @@ import { AppError } from './utils/AppError'
 const app = express()
 
 app.use(helmet())
-app.use(
-  cors({
-    origin: env.CLIENT_URL,
-    credentials: true, // lets the browser send the refresh cookie
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-  })
+app.use(cors({
+    origin: [
+        'https://studentmoniteringsystem-1.onrender.com'
+    ],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 )
 app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 // 100kb leaves room for a bulk attendance register (up to 200 students)
