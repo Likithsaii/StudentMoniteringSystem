@@ -41,7 +41,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() })
 })
 
-app.use('/api/v1/auth', authRoutes)
+app.use('https://studentmoniteringsystem.onrender.com/api/v1/auth/login', authRoutes)
 app.use('/api/v1/students', studentRoutes)
 app.use('/api/v1/courses', courseRoutes)
 app.use('/api/v1/classes', classRoutes)
