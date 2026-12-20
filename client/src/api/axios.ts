@@ -6,7 +6,17 @@ export const ACCESS_TOKEN_KEY = 'accessToken'
 const baseURL: string = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api/v1'
 
 /** withCredentials lets the browser send the httpOnly refresh cookie to the API. */
-export const api = axios.create({ baseURL, withCredentials: true, timeout: 15_000 })
+export const api = import axios from 'axios'
+
+const api = axios.create({
+  baseURL: 'https://studentmoniteringsystem.onrender.com/api/v1',
+  withCredentials: true,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+})
+
+export default api
 
 // Refresh uses a bare client. Going through `api` would run the 401 interceptor on the
 // refresh call itself and could loop forever.
