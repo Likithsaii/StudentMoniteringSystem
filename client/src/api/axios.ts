@@ -4,34 +4,33 @@ import type { ApiFailure, ApiSuccess } from '../types'
 
 export const ACCESS_TOKEN_KEY = 'accessToken'
 
+// Backend API URL
 const baseURL: string =
-  import.meta.env.VITE_API_URL ??
+  import.meta.env.VITE_API_URL ||
   'https://studentmoniteringsystem.onrender.com/api/v1'
 
 // Main API client
-
-import axios from 'axios'
-
-export const ACCESS_TOKEN_KEY = 'accessToken'
-
 const api = axios.create({
-  baseURL: 'https://studentmoniteringsystem.onrender.com/api/v1',
+  baseURL,
   withCredentials: true,
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
   },
 })
 
-export default api
-
-
 // Separate client for token refresh
+// Prevents refresh requests from triggering the main response interceptor.
 const refreshClient = axios.create({
   baseURL,
   withCredentials: true,
-  timeout: 15_000
+  timeout: 15000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
 })
 
+// Authentication failure callback
 let onAuthFailure: (() => void) | null = null
 
 export const setAuthFailureHandler = (
@@ -55,18 +54,24 @@ api.interceptors.request.use((config) => {
 let refreshInFlight: Promise<string> | null = null
 
 const refreshAccessToken = (): Promise<string> => {
-  refreshInFlight ??= refreshClient
-    .post<ApiSuccess<{ accessToken: string }>>('/auth/refresh')
-    .then((res) => {
-      const token = res.data.data.accessToken
+  if (!refreshInFlight) {
+    refreshInFlight = refreshClient
+      .post<ApiSuccess<{ accessToken: string }>>('/auth/refresh')
+      .then((res) => {
+        const token = res.data?.data?.accessToken
 
-      localStorage.setItem(ACCESS_TOKEN_KEY, token)
+        if (!token) {
+          throw new Error('Access token missing from refresh response')
+        }
 
-      return token
-    })
-    .finally(() => {
-      refreshInFlight = null
-    })
+        localStorage.setItem(ACCESS_TOKEN_KEY, token)
+
+        return token
+      })
+      .finally(() => {
+        refreshInFlight = null
+      })
+  }
 
   return refreshInFlight
 }
@@ -76,7 +81,7 @@ const AUTH_PATHS = [
   '/auth/login',
   '/auth/register',
   '/auth/refresh',
-  '/auth/logout'
+  '/auth/logout',
 ]
 
 type RetryableConfig = InternalAxiosRequestConfig & {
@@ -115,12 +120,12 @@ api.interceptors.response.use(
       original.headers.set('Authorization', `Bearer ${token}`)
 
       return api(original)
-    } catch {
+    } catch (refreshError) {
       localStorage.removeItem(ACCESS_TOKEN_KEY)
 
       onAuthFailure?.()
 
-      return Promise.reject(error)
+      return Promise.reject(refreshError)
     }
   }
 )
