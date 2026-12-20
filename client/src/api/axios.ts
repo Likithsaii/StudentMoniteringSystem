@@ -1,3 +1,4 @@
+
 import axios, { type InternalAxiosRequestConfig } from 'axios'
 import type { ApiFailure, ApiSuccess } from '../types'
 
@@ -6,8 +7,8 @@ export const ACCESS_TOKEN_KEY = 'accessToken'
 const baseURL: string =
   import.meta.env.VITE_API_URL ??
   'https://studentmoniteringsystem.onrender.com/api/v1'
-/** withCredentials lets the browser send the httpOnly refresh cookie to the API. */
-export const api = import axios from 'axios'
+
+// Main API client
 export const api = axios.create({
   baseURL,
   withCredentials: true,
@@ -16,30 +17,33 @@ export const api = axios.create({
   }
 })
 
-export default api
-
-// Refresh uses a bare client. Going through `api` would run the 401 interceptor on the
-// refresh call itself and could loop forever.
-const refreshClient = axios.create({ baseURL, withCredentials: true, timeout: 15_000 })
+// Separate client for token refresh
+const refreshClient = axios.create({
+  baseURL,
+  withCredentials: true,
+  timeout: 15_000
+})
 
 let onAuthFailure: (() => void) | null = null
 
-/** AuthContext registers here so a failed refresh logs the user out of React state too. */
-export const setAuthFailureHandler = (handler: (() => void) | null): void => {
+export const setAuthFailureHandler = (
+  handler: (() => void) | null
+): void => {
   onAuthFailure = handler
 }
 
-// ─── Request: attach the access token ────────────────────────────────────────
-
+// Attach access token to every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(ACCESS_TOKEN_KEY)
-  if (token) config.headers.set('Authorization', `Bearer ${token}`)
+
+  if (token) {
+    config.headers.set('Authorization', `Bearer ${token}`)
+  }
+
   return config
 })
 
-// ─── Response: on 401, refresh once and retry the original request ───────────
-
-// If several requests get a 401 at once they all wait on one refresh call.
+// Refresh token handling
 let refreshInFlight: Promise<string> | null = null
 
 const refreshAccessToken = (): Promise<string> => {
@@ -47,53 +51,89 @@ const refreshAccessToken = (): Promise<string> => {
     .post<ApiSuccess<{ accessToken: string }>>('/auth/refresh')
     .then((res) => {
       const token = res.data.data.accessToken
+
       localStorage.setItem(ACCESS_TOKEN_KEY, token)
+
       return token
     })
     .finally(() => {
       refreshInFlight = null
     })
+
   return refreshInFlight
 }
 
-// A 401 from these means "wrong credentials" or "no session", not "token expired".
-const AUTH_PATHS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout']
+// Authentication endpoints that should not trigger token refresh
+const AUTH_PATHS = [
+  '/auth/login',
+  '/auth/register',
+  '/auth/refresh',
+  '/auth/logout'
+]
 
-type RetryableConfig = InternalAxiosRequestConfig & { _retried?: boolean }
+type RetryableConfig = InternalAxiosRequestConfig & {
+  _retried?: boolean
+}
 
+// Handle expired access tokens
 api.interceptors.response.use(
   (response) => response,
+
   async (error: unknown) => {
-    if (!axios.isAxiosError(error)) return Promise.reject(error)
-
-    const original = error.config as RetryableConfig | undefined
-    const isAuthCall = AUTH_PATHS.some((p) => original?.url?.includes(p))
-
-    if (error.response?.status !== 401 || !original || original._retried || isAuthCall) {
+    if (!axios.isAxiosError(error)) {
       return Promise.reject(error)
     }
 
-    original._retried = true // retry once only
+    const original = error.config as RetryableConfig | undefined
+
+    const isAuthCall = AUTH_PATHS.some((path) =>
+      original?.url?.includes(path)
+    )
+
+    if (
+      error.response?.status !== 401 ||
+      !original ||
+      original._retried ||
+      isAuthCall
+    ) {
+      return Promise.reject(error)
+    }
+
+    original._retried = true
+
     try {
       const token = await refreshAccessToken()
+
       original.headers.set('Authorization', `Bearer ${token}`)
+
       return api(original)
     } catch {
       localStorage.removeItem(ACCESS_TOKEN_KEY)
+
       onAuthFailure?.()
-      return Promise.reject(error) // surface the original 401
+
+      return Promise.reject(error)
     }
   }
 )
 
-/** Turns any thrown value into a message that is safe to show in the UI. */
+// Convert API errors into readable messages
 export const getErrorMessage = (err: unknown): string => {
   if (axios.isAxiosError<ApiFailure>(err)) {
-    if (err.response?.data?.error) return err.response.data.error
-    if (!err.response) return 'Cannot reach the server. Check your connection and try again.'
+    if (err.response?.data?.error) {
+      return err.response.data.error
+    }
+
+    if (!err.response) {
+      return 'Cannot reach the server. Check your connection and try again.'
+    }
+
     return err.message
   }
-  return err instanceof Error ? err.message : 'Something went wrong'
+
+  return err instanceof Error
+    ? err.message
+    : 'Something went wrong'
 }
 
 export default api
