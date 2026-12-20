@@ -3,13 +3,13 @@ import type { ApiFailure, ApiSuccess } from '../types'
 
 export const ACCESS_TOKEN_KEY = 'accessToken'
 
-const baseURL: string = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api/v1'
-
+const baseURL: string =
+  import.meta.env.VITE_API_URL ??
+  'https://studentmoniteringsystem.onrender.com/api/v1'
 /** withCredentials lets the browser send the httpOnly refresh cookie to the API. */
 export const api = import axios from 'axios'
-
-const api = axios.create({
-  baseURL: 'https://studentmoniteringsystem.onrender.com/api/v1',
+export const api = axios.create({
+  baseURL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json'
