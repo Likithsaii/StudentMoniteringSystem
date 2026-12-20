@@ -9,13 +9,21 @@ const baseURL: string =
   'https://studentmoniteringsystem.onrender.com/api/v1'
 
 // Main API client
-export const api = axios.create({
-  baseURL,
+
+import axios from 'axios'
+
+export const ACCESS_TOKEN_KEY = 'accessToken'
+
+const api = axios.create({
+  baseURL: 'https://studentmoniteringsystem.onrender.com/api/v1',
   withCredentials: true,
   headers: {
-    'Content-Type': 'application/json'
-  }
+    'Content-Type': 'application/json',
+  },
 })
+
+export default api
+
 
 // Separate client for token refresh
 const refreshClient = axios.create({
