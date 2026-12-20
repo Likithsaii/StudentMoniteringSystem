@@ -1,0 +1,12 @@
+{
+  "name": "student-monitoring-system",
+  "version": "1.0.0",
+  "description": "MERN + TypeScript student monitoring platform",
+  "private": true,
+  "scripts": {
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build:server": "cd server && npm run build",
+    "build:client": "cd client && npm run build"
+  }
+}

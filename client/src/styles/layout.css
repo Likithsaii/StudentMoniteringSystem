@@ -1,0 +1,272 @@
+/* Layout: Navbar, Sidebar and the page shell. */
+
+:root {
+  --navbar-height: 56px;
+  --sidebar-width: 232px;
+  --navbar-bg: #1e1b4b;
+  --navbar-text: #e2e8f0;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0; /* lets wide tables scroll inside instead of stretching the page */
+  padding: var(--space-xl);
+}
+
+/* ─── Skip link (keyboard users) ─────────────────────────────────────────── */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: top 0.15s;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* ─── Navbar ─────────────────────────────────────────────────────────────── */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--navbar-height);
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--navbar-bg);
+  color: var(--navbar-text);
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--role-accent, var(--color-primary));
+}
+.navbar[data-role='admin']   { --role-accent: var(--role-admin); }
+.navbar[data-role='teacher'] { --role-accent: var(--role-teacher); }
+.navbar[data-role='student'] { --role-accent: var(--role-student); }
+.navbar[data-role='parent']  { --role-accent: var(--role-parent); }
+.navbar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  background: transparent;
+  color: var(--navbar-text);
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.navbar__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(226, 232, 240, 0.7);
+}
+.navbar__icon-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.navbar__brand {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.navbar__name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar__logout {
+  padding: 0.375rem var(--space-md);
+  background: transparent;
+  color: var(--navbar-text);
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.navbar__logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(226, 232, 240, 0.7);
+}
+
+.navbar__logout:focus-visible,
+.sidebar__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────────── */
+
+.sidebar {
+  flex: 0 0 var(--sidebar-width);
+  position: sticky;
+  top: var(--navbar-height);
+  align-self: flex-start;
+  height: calc(100vh - var(--navbar-height));
+  padding: var(--space-md);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar__link .icon {
+  flex: none;
+}
+.sidebar__link:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.sidebar__link.is-active {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+/* ─── Breakpoints ────────────────────────────────────────────────────────────
+   Desktop  1025px and up   full sidebar (the base styles above)
+   Tablet   641px - 1024px  narrower sidebar, tighter page padding
+   Mobile   640px and below sidebar becomes a scrollable tab strip under the navbar
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 188px;
+  }
+
+  .app-main {
+    padding: var(--space-lg);
+  }
+
+  .sidebar {
+    padding: var(--space-sm);
+  }
+
+  .sidebar__link {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --navbar-height: 52px;
+  }
+
+  .app-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: var(--navbar-height);
+    z-index: 15;
+    flex: none;
+    width: 100%;
+    height: auto;
+    padding: var(--space-xs) var(--space-sm);
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    overflow-y: visible;
+  }
+
+  .sidebar__list {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none; /* the strip scrolls by swipe; no scrollbar needed */
+  }
+
+  .sidebar__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar__link {
+    padding: 0.5rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  .sidebar__link.is-active {
+    box-shadow: inset 0 -3px 0 var(--color-primary);
+  }
+
+  .app-main {
+    padding: var(--space-md);
+  }
+
+  .navbar {
+    padding: 0 var(--space-md);
+  }
+
+  .navbar__brand {
+    font-size: 0.9375rem;
+  }
+
+  .navbar__user {
+    gap: var(--space-sm);
+  }
+}
+
+/* Very narrow phones: drop the name, the role badge still says who is logged in */
+@media (max-width: 400px) {
+  .navbar__name {
+    display: none;
+  }
+}

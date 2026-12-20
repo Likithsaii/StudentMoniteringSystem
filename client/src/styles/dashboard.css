@@ -1,0 +1,461 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: var(--space-lg);
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+}
+
+.page-header__subtitle {
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
+.dashboard__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  transition: opacity 0.15s;
+}
+
+.dashboard__content.is-refreshing {
+  opacity: 0.6;
+}
+
+.dashboard-note {
+  color: var(--color-text-muted);
+}
+
+.dashboard-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--tone-danger-bg);
+  border: 1px solid var(--tone-danger-border);
+  border-radius: var(--radius-md);
+  color: var(--tone-danger-text);
+}
+
+/* ─── Stat cards ─────────────────────────────────────────────────────────── */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+.stat-card {
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+  border-left-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card--success { border-left-color: var(--color-success); }
+.stat-card--warning { border-left-color: var(--color-warning); }
+.stat-card--danger  { border-left-color: var(--color-danger); }
+
+.stat-card__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.stat-card__value {
+  margin-top: var(--space-sm);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.stat-card__hint {
+  margin-top: var(--space-xs);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── Charts ─────────────────────────────────────────────────────────────── */
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.chart-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chart-card {
+  min-width: 0; /* lets the chart shrink inside a grid cell instead of overflowing */
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-card__title {
+  margin-bottom: var(--space-md);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chart-card__body {
+  height: 280px;
+}
+
+.chart-card__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* ─── Parent: child selector + alert list ────────────────────────────────── */
+
+.child-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.child-select label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.child-select select {
+  width: auto;
+  min-width: 16rem;
+  max-width: 100%;
+}
+
+.alert-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.alert-item {
+  padding: 0.75rem var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.alert-item--unread {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-border);
+}
+
+.alert-item__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.alert-item__new {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.alert-item__time {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.alert-item__message {
+  margin-top: var(--space-xs);
+  font-size: 0.9375rem;
+}
+
+/* ─── Chart card header with link ───────────────────────────────────────── */
+
+.chart-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.chart-card__header .chart-card__title {
+  margin-bottom: 0;
+}
+
+.chart-card__link {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.chart-card__link:hover {
+  text-decoration: underline;
+}
+
+.chart-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin-left: var(--space-sm);
+  padding: 0 0.375rem;
+  background: var(--tone-danger-bg);
+  border: 1px solid var(--tone-danger-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--tone-danger-text);
+}
+
+/* ─── Records tables (grades, attendance) ────────────────────────────────── */
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.records-table {
+  min-width: 480px;
+}
+
+.records-table .col-num {
+  text-align: right;
+}
+
+.records-table .col-dash {
+  color: var(--color-text-muted);
+}
+
+.records-table .col-warn {
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.table-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.table-link:hover {
+  text-decoration: underline;
+}
+
+.issue-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* ─── Admin / teacher at-risk + recent alerts ────────────────────────────── */
+
+.dash-alert-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.dash-alert-item {
+  padding: 0.75rem var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.dash-alert-item__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.dash-alert-item__time {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.dash-alert-item__message {
+  margin-top: var(--space-xs);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ─── Teacher course name + code cell ────────────────────────────────────── */
+
+.course-name {
+  display: block;
+  font-weight: 600;
+}
+
+.course-code {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── Student grade detail sections ─────────────────────────────────────── */
+
+.grade-courses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.grade-course {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.grade-course__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: 0.75rem var(--space-md);
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
+  border-bottom: 1px solid var(--color-border);
+}
+
+.grade-course__name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.grade-course__code {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.grade-course .table-wrap {
+  margin: 0;
+}
+
+/* ─── Parent grade detail sections ───────────────────────────────────────── */
+
+.grade-courses--parent {
+  gap: var(--space-md);
+}
+
+.grade-course-parent {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.grade-course-parent__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.grade-course-parent__code {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ─── Parent attendance per course ───────────────────────────────────────── */
+
+.att-course-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.att-course-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.att-course-item__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.att-course-item__name {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.att-course-item__counts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.att-course-item__total {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-left: auto;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-card__value {
+    font-size: 1.625rem;
+  }
+
+  .chart-card,
+  .stat-card {
+    padding: var(--space-md);
+  }
+
+  .chart-card__body {
+    height: 240px;
+  }
+
+  .child-select select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .alert-item__time {
+    margin-left: 0;
+    width: 100%;
+  }
+}

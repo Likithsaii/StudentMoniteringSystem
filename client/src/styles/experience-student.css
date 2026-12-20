@@ -1,0 +1,244 @@
+/* Student: playful school theme. Bright colours, big round shapes, friendly rounded type. */
+
+:root[data-experience='student'] {
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --tile-sun-bg: #fff4d6;   --tile-sun-border: #fcd34d;
+  --tile-sky-bg: #e0f2fe;   --tile-sky-border: #7dd3fc;
+  --tile-coral-bg: #ffe4e6; --tile-coral-border: #fda4af;
+}
+
+/* Colour tokens only for light mode, so the dark theme keeps its own palette. */
+:root[data-experience='student']:not([data-theme='dark']) {
+  --color-primary:        #7c4dff;
+  --color-primary-dark:   #5b34d6;
+  --color-primary-light:  #f1ecff;
+  --color-primary-border: #d9ccff;
+  --color-primary-ring:   rgba(124, 77, 255, 0.25);
+  --color-bg:             #fff8e8;
+  --color-border:         #f0dfb8;
+  --color-text:           #2b2250;
+  --color-text-muted:     #6b5f8a;
+  --shadow-sm: 0 3px 0 rgba(91, 52, 214, 0.12);
+  --shadow-md: 0 5px 0 rgba(91, 52, 214, 0.14);
+  --shadow-lg: 0 8px 0 rgba(91, 52, 214, 0.16);
+  --navbar-bg: linear-gradient(90deg, #4c2bb8 0%, #8a2fc0 60%, #c2306f 100%);
+}
+:root[data-experience='student'][data-theme='dark'] {
+  --tile-sun-bg: #4a3a0e;   --tile-sun-border: #8a6d12;
+  --tile-sky-bg: #0c3a52;   --tile-sky-border: #1b6e96;
+  --tile-coral-bg: #561c2a; --tile-coral-border: #9a3349;
+}
+
+/* Headings and buttons */
+:root[data-experience='student'] h1,
+:root[data-experience='student'] h2,
+:root[data-experience='student'] h3 {
+  font-weight: 800;
+}
+:root[data-experience='student'] .page-header h1 {
+  font-size: 1.75rem;
+}
+:root[data-experience='student'] .btn-primary,
+:root[data-experience='student'] .btn-secondary {
+  border-radius: 999px;
+  font-weight: 700;
+}
+:root[data-experience='student'] .btn-primary {
+  box-shadow: 0 3px 0 var(--color-primary-dark);
+}
+:root[data-experience='student'] .btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-primary-dark);
+}
+
+/* Cards get a chunky "sticker" look */
+:root[data-experience='student'] .chart-card,
+:root[data-experience='student'] .stat-card,
+:root[data-experience='student'] .alert-item {
+  border-width: 2px;
+}
+
+/* Navbar */
+.navbar__logo {
+  margin-right: 0.4rem;
+  font-size: 1.25rem;
+}
+:root[data-experience='student'] .navbar__brand {
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+/* Sidebar: big friendly links */
+:root[data-experience='student'] .sidebar__link {
+  padding: 0.75rem var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+}
+:root[data-experience='student'] .sidebar__link:hover {
+  transform: translateX(3px);
+}
+:root[data-experience='student'] .sidebar__link {
+  transition: transform 0.15s ease, background 0.15s, color 0.15s;
+}
+.sidebar__emoji {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+/* Hero greeting */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: linear-gradient(120deg, var(--color-primary-light), var(--tile-sun-bg));
+  border: 2px solid var(--color-primary-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+.hero__emoji {
+  font-size: 2.75rem;
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s ease-in-out 0.4s 2;
+}
+.hero__title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.hero__text {
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-10deg); }
+}
+
+/* Colourful tiles */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-md);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+.tile:hover {
+  transform: translateY(-3px);
+}
+.tile--sun   { background: var(--tile-sun-bg);   border-color: var(--tile-sun-border); }
+.tile--sky   { background: var(--tile-sky-bg);   border-color: var(--tile-sky-border); }
+.tile--coral { background: var(--tile-coral-bg); border-color: var(--tile-coral-border); }
+.tile__big   { font-size: 2.25rem; line-height: 1; }
+.tile__value { font-size: 2.25rem; font-weight: 800; line-height: 1; }
+.tile__label { font-weight: 700; color: var(--color-text-muted); }
+.tile__hint  { font-size: 0.8125rem; font-weight: 600; color: var(--color-text-muted); }
+
+/* Progress ring */
+.ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.ring__figure {
+  position: relative;
+}
+.ring__value {
+  transition: stroke-dashoffset 0.8s ease;
+}
+.ring__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.ring__label {
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* Badges */
+.badge-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-md);
+}
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--color-primary-light);
+  border: 2px dashed var(--color-primary-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+.badge-card:hover {
+  transform: translateY(-3px) rotate(-1.5deg);
+}
+.badge-card__emoji { font-size: 2.25rem; line-height: 1; }
+.badge-card__title { font-weight: 800; }
+.badge-card__desc  { font-size: 0.8125rem; color: var(--color-text-muted); }
+
+/* Small screens: the nav moves to a bottom tab bar, like a phone app */
+@media (max-width: 640px) {
+  :root[data-experience='student'] .app-main {
+    padding-bottom: 5.5rem;
+  }
+  :root[data-experience='student'] .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    padding: var(--space-xs) var(--space-sm);
+    border-top: 2px solid var(--color-border);
+    border-bottom: none;
+    box-shadow: 0 -4px 12px rgba(43, 34, 80, 0.12);
+  }
+  :root[data-experience='student'] .sidebar__list {
+    justify-content: space-around;
+    overflow-x: visible;
+  }
+  :root[data-experience='student'] .sidebar__link {
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  :root[data-experience='student'] .sidebar__link:hover {
+    transform: none;
+  }
+  :root[data-experience='student'] .sidebar__link.is-active {
+    box-shadow: none;
+  }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+}
