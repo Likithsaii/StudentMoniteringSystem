@@ -5,9 +5,9 @@ import type { ApiFailure, ApiSuccess } from '../types'
 export const ACCESS_TOKEN_KEY = 'accessToken'
 
 // Backend API URL
-const baseURL: string =
+const baseURL =
   import.meta.env.VITE_API_URL ||
-  'https://studentmoniteringsystem.onrender.com/api/v1'
+  'http://localhost:5000/api/v1'
 
 // Main API client
 const api = axios.create({
