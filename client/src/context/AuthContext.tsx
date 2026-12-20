@@ -15,10 +15,8 @@ import api, {
 
 import type {
   ApiSuccess,
-  AuthPayload,
   User,
 } from '../types'
-
 export interface AuthContextValue {
   user: User | null
   loading: boolean
